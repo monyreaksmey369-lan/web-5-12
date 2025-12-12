@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StudyHub — Learning Resources</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      /* --------------------
+       Basic reset + variables
+       -------------------- */
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --muted: #64748b;
+        --accent: #2563eb;
+        --radius: 12px;
+        --max-width: 1100px;
+      }
+    </style>
+  </head>
+
+  <body
+    class="h-full font-sans text-[#0f172a] bg-[var(--bg)] leading-[1.45] p-[24px] flex justify-center items-start max-[640px]:p-[14px]"
+  >
+    <div class="w-full max-w-[var(--max-width)]" role="main">
+      <!-- Header */-->
+      <header
+        class="flex justify-between items-center gap-4 mb-6 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-6"
+      >
+        <div class="flex gap-3 items-center">
+          <div
+            class="flex w-12 h-12 bg-[linear-gradient(135deg,#4f46e5,#06b6d4)] rounded-lg justify-center items-center text-white font-[700] shadow-[0_6px_18px_rgba(15,23,42,0.08)]"
+          >
+            SH
+          </div>
+          <div>
+            <div class="font-[800]">StudyHub</div>
+            <div class="text-[13px] text-[var(--muted)]">
+              Learn together • Build faster
+            </div>
+          </div>
+        </div>
+
+        <nav
+          class="flex gap-4 items-center max-[640px]:order-2"
+          aria-label="Primary"
+        >
+          <a href="#courses" class="text-[var(--muted)] no-underline font-[600]"
+            >Courses</a
+          >
+          <a
+            href="#resources"
+            class="text-[var(--muted)] no-underline font-[600]"
+            >Resources</a
+          >
+          <a
+            href="#community"
+            class="text-[var(--muted)] no-underline font-[600]"
+            >Community</a
+          >
+          <a
+            href="#signup"
+            class="px-3 py-2 rounded-md bg-blue-600 text-white font-[600]"
+            >Get Started</a
+          >
+        </nav>
+      </header>
+
+      <!-- Hero -->
+      <section
+        class="grid grid-cols-[1fr_420px] gap-6 items-center mb-7 max-[980px]:grid-cols-1"
+        aria-labelledby="hero-heading"
+      >
+        <div
+          class="bg-[linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.9))] p-[28px] rounded-[var(--radius)] shadow-[0_6px_20px_rgba(2,6,23,0.06)]"
+        >
+          <h1
+            class="text-[28px] mb-3 max-[640px]:text-[22px]"
+            id="hero-heading"
+          >
+            Your weekly learning playground
+          </h1>
+          <p class="text-[var(--muted)] mb-[18px]">
+            Curated bite-sized courses, hands-on projects, and community
+            challenges to keep you learning consistently.
+          </p>
+
+          <div class="flex gap-3 font-[700] border-0">
+            <button
+              class="bg-[var(--accent)] text-white cursor-pointer rounded-[10px] px-4 py-3"
+            >
+              Explore Courses
+            </button>
+            <button
+              class="bg-transparent border-2 border-[#e6eef9] text-[var(--accent)] rounded-[10px] px-4 py-3 cursor-pointer"
+            >
+              Join Community
+            </button>
+          </div>
+
+          <hr class="m-[18px] 0 border-0 border-t border-t-[#eef2ff]" />
+
+          <div class="flex gap-[12px] flex-wrap">
+            <div class="min-w-[160px]">
+              <div class="text-[13px] text-[var(--muted)]">
+                Next live workshop
+              </div>
+              <div class="font-[700]">Stateful APIs • Dec 15</div>
+            </div>
+            <div class="min-w-[160px]">
+              <div class="text-[13px] text-[var(--muted)]">Active learners</div>
+              <div class="font-bold">3,412</div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Signup card -->
+        <aside aria-labelledby="signup-title">
+          <div
+            class="bg-[linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.9))] p-7 rounded-[var(--radius)] shadow-[0_6px_20px_rgba(2,6,23,0.06)]"
+          >
+            <h2 id="signup-title" class="font-[18px] mb-[8px]">
+              Start your free plan
+            </h2>
+            <p class="text-[var(--muted)] mb-[12px]">
+              No credit card — upgrade anytime.
+            </p>
+            <form id="signup" class="flex flex-col gap-[10px]">
+              <input
+                type="text"
+                placeholder="Full name"
+                class="p-[10px] rounded-[8px] border border-[#e6eef9]"
+              />
+              <input
+                type="email"
+                placeholder="Email address"
+                class="p-[10px] rounded-[8px] border border-[#e6eef9]"
+              />
+              <button
+                type="submit"
+                class="border-0 px-3 py-4 rounded-[10px] cursor-pointer font-[700] bg-[var(--accent)] text-white"
+              >
+                Create account
+              </button>
+            </form>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Features -->
+      <section
+        class="grid  grid-cols-3 mb-7 max-[980px]:grid-cols-2 max-[640px]:grid-cols-1"
+        aria-label="features"
+      >
+        <div
+          class="bg-[var(--card)] p-[18px] rounded-[12px] shadow-[0_6px_18px_rgba(2,6,23,0.04)] flex gap-3 items-start"
+        >
+          <div
+            class="w-28 h-11.5 rounded-[10px] bg-[#eef2ff] flex flex items-center justify-center font-[700]"
+          >
+            PG
+          </div>
+          <div>
+            <h3 class="mb-[6px] text-[16px]">Project Guided</h3>
+            <p class="text-[var(--muted)]">
+              Short projects with guided steps and solution walkthroughs.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-[var(--card)] p-[18px] rounded-[12px] shadow-[0_6px_18px_rgba(2,6,23,0.04)] flex gap-3 items-start"
+        >
+          <div
+            class="w-26 h-[46px] rounded-[10px] bg-[#fff7ed] flex items-center justify-center font-[700]"
+          >
+            LR
+          </div>
+          <div>
+            <h3 class="mb-[6px] text-[16px]">Learning Roadmaps</h3>
+            <p class="text-[var(--muted)]">
+              Structured paths from beginner to job-ready levels.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-[var(--card)] p-[18px] rounded-[12px] shadow-[0_6px_18px_rgba(2,6,23,0.04)] flex gap-3 items-start"
+        >
+          <div
+            class="w-26 h-[46px] rounded-[10px] bg-[#ecfccb] flex items-center justify-center font-[700]"
+          >
+            CM
+          </div>
+          <div>
+            <h3 class="mb-[6px] text-[16px]">Community Mentors</h3>
+            <p class="text-[var(--muted)]">
+              Mentor hours and peer feedback to accelerate growth.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resources -->
+      <section
+        id="resources"
+        class="grid grid-cols-4 gap-[14px] mb-[28px] max-[980px]:grid-cols-3 max-[640px]:grid-cols-2"
+        aria-label="resources"
+      >
+        <article
+          class="bg-[var(--card)] p-3 rounded-[10px] flex flex-col gap-2"
+        >
+          <img
+            class="w-full h-[110px] object-cover rounded-[8px] max-[640px]:h-[90px]"
+            src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd"
+            alt="notebook and coffee"
+          />
+          <h4 class="text-[15px]">How to build a daily coding habit</h4>
+          <p class="text-[13px] text-[var(--muted)]">10 min read • Beginner</p>
+        </article>
+
+
+        <article
+          class="bg-[var(--card)] p-3 rounded-[10px] flex flex-col gap-2"
+        >
+          <img
+            class="w-full h-[110px] object-cover rounded-[8px] max-[640px]:h-[90px]"
+            src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh"
+            alt="laptop"
+          />
+          <h4 class="text-[15px]">Deploy your first Node.js app</h4>
+          <p class="text-[13px] text-[var(--muted)]">
+            30 min guide • Intermediate
+          </p>
+        </article>
+
+        <article
+          class="bg-[var(--card)] p-3 rounded-[10px] flex flex-col gap-2"
+        >
+          <img
+            class="w-full h-[110px] object-cover rounded-[8px] max-[640px]:h-[90px]"
+            src="https://images.unsplash.com/photo-1515165562835-c6c8f2d0d6f9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl"
+            alt="whiteboard diagram"
+          />
+          <h4 class="text-[15px]">System design crash course</h4>
+          <p class="text-[13px] text-[var(--muted)]">45 min • Intermediate</p>
+        </article>
+
+        <article
+          class="bg-[var(--card)] p-3 rounded-[10px] flex flex-col gap-2"
+        >
+          <img
+            class="w-full h-[110px] object-cover rounded-[8px] max-[640px]:h-[90px]"
+            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnop"
+            alt="team"
+          />
+          <h4 class="text-[15px]">How to work in open source</h4>
+          <p class="text-[13px] text-[var(--muted)]">25 min • All levels</p>
+        </article>
+      </section>
+
+      <!-- Two-column layout with sidebar -->
+      <section
+        class="grid rounded-3 gap-5 mb-7 max-[980px]:grid-cols-1"
+        aria-label="dashboard"
+      >
+        <div>
+          <div
+            class="bg-[linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.9))] p-7 rounded-[var(--radius)] shadow-[0_6px_20px_rgba(2,6,23,0.06)] mb-[14px]"
+          >
+            <h3 class="mb-[10px] text-xl">Your active courses</h3>
+            <div class="flex flex-col gap-[12px]">
+              <div class="flex justify-between items-center gap-[12px]">
+                <div>
+                  <div class="font-[700]">Fullstack Basics</div>
+                  <div class="text-[13px] text-[var(--muted)]">
+                    Module 3 of 8
+                  </div>
+                </div>
+                <div style="min-width: 120px">
+                  <div class="text-[13px] text-[var(--muted)]">Progress</div>
+                  <div
+                    class="h-[8px] bg-[#eef2ff] rounded-[8px] mt-[6px] overflow-hidden"
+                  >
+                    <div
+                      class="w-[78%] h-full bg-[linear-gradient(90deg,#7c3aed,#06b6d4)]"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-between items-center gap-[12px]">
+                <div>
+                  <div class="font-[700]">Intro to Databases</div>
+                  <div class="text-[13px] text-[var(--muted)]">
+                    Module 1 of 5
+                  </div>
+                </div>
+                <div class="min-w-[120px]">
+                  <div class="text-[13px] text-[var(--muted)]">Progress</div>
+                  <div
+                    class="h-[8px] bg-[#eef2ff] rounded-[8px] mt-[6px] overflow-hidden"
+                  >
+                    <div
+                      class="w-[36%] h-full bg-[linear-gradient(90deg,#34d399,#06b6d4)]"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div
+            class="bg-[linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.9))] p-7 rounded-[var(--radius)] shadow-[0_6px_20px_rgba(2,6,23,0.06)]"
+          >
+            <h3 class="mb-[10px] text-xl">Community Challenges</h3>
+            <ul class="list-none grid gap-[10px]">
+              <li
+                class="bg-[#fff] shadow p-[10px] rounded-[8px] flex justify-between items-center"
+              >
+                <div>
+                  <div class="font-[700]">30-day JS challenge</div>
+                  <div class="text-[13px] text-[var(--muted)]">
+                    Day 12 • 120 people active
+                  </div>
+                </div>
+                <button
+                  class="px-3 py-4 rounded-[10px] cursor-pointer font-[700] bg-transparent border-2 border-[#e6eef9] text-[var(--accent)]"
+                >
+                  Join
+                </button>
+              </li>
+              <li
+                class="bg-[#fff] shadow p-[10px] rounded-[8px] flex justify-between items-center"
+              >
+                <div>
+                  <div class="font-[700]">Weekly Algo Sprint</div>
+                  <div class="text-[13px] text-[var(--muted)]">
+                    Sat • 10:00 AM
+                  </div>
+                </div>
+                <button
+                  class="border-0 px-3 py-4 rounded-[10px] cursor-pointer font-[700] bg-[transparent] border-2 border-[#e6eef9] text-[var(--accent)]"
+                >
+                  RSVP
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <aside
+          class="bg-[var(--card)] p-[18px] rounded-lg h-full flex flex-col gap-3"
+          aria-labelledby="progress-title"
+        >
+          <h4 id="progress-title" class="mb-[6px] text-bases">
+            Learning streak
+          </h4>
+          <div class="flex justify-between items-center gap-[12px]">
+            <div>
+              <div class="text-[13px] text-[var(--muted)]">This week</div>
+              <div class="font-[700]">4 days</div>
+            </div>
+            <div
+              class="w-full h-[10px] bg-[#eef2ff] rounded-[8px] overflow-hidden"
+              aria-hidden="true"
+            >
+              <span
+                class="block h-full w-[56%] bg-[linear-gradient(90deg,#7c3aed,#06b6d4)]"
+              ></span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="mb-[6px] text-base">Recommended topic</h4>
+            <div class="font-[700]">APIs with Express</div>
+            <p class="text-[13px] text-[var(--muted)] mt-[8px]">
+              A short path to build and deploy a REST API in under an hour.
+            </p>
+          </div>
+          <div class="mt-auto">
+            <h4 class="mb-[8px] text-base">Account</h4>
+            <div class="text-[13px] text-[var(--muted)]">
+              Email: student@example.com
+            </div>
+            <button
+              class="mt-[10px] border-0 px-3 py-4 rounded-[10px] cursor-pointer font-[700] bg-[transparent] text-[var(--accent)] border-2 border-[#e6eef9]"
+            >
+              Manage plan
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        class="mt-[18px] grid grid-cols-[1fr_1fr] gap-[16px] items-start max-[980px]:grid-cols-1"
+      >
+        <div>
+          <div class="font-extrabold">StudyHub</div>
+          <div class="text-sm text-slate-500">
+            Learn together • Build faster
+          </div>
+        </div>
+        <div
+          class="flex gap-3 flex-wrap justify-end text-slate-500 underline decoration-solid"
+        >
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Support</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
